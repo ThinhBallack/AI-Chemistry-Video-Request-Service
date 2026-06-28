@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+sqlalchemy
+psycopg2-binary
+openai
+ffmpeg-python
+google-generativeai
+gTTS
+tenacity

@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: growtrics_video_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ./artifacts:/app/artifacts # Ranh giới lưu trữ file video vật lý
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://growtrics:securepassword@db:5432/videodb
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.1-pro-preview}
+      - AI_PROVIDER=${AI_PROVIDER:-openai}
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15-alpine
+    container_name: growtrics_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: growtrics
+      POSTGRES_PASSWORD: securepassword
+      POSTGRES_DB: videodb
+    ports:
+      - "5432:5432" # Expose port này để bạn dùng tool quản trị kết nối từ máy Host
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
